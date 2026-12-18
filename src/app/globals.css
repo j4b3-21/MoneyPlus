@@ -112,6 +112,7 @@ p { line-height: 1.72; }
 .small-input { min-width: 112px; }
 .field input[type="range"] { width: 100%; accent-color: var(--green); }
 .range-limits { display: flex; justify-content: space-between; color: var(--secondary); font-size: 0.72rem; margin-top: 5px; }
+.field-error { margin: 7px 0 0; color: #7d3327; font-size: 0.76rem; line-height: 1.4; }
 .calculator-results { background: var(--green); color: var(--white); padding: 38px; text-align: center; }
 .result-label { margin: 0 0 6px; color: #d4ddd8; font-size: 0.82rem; }
 .emi-value { margin: 0 0 24px; font-family: var(--heading); font-size: clamp(2.2rem, 4vw, 3.5rem); color: var(--white); line-height: 1.1; }
