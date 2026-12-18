@@ -14,7 +14,7 @@ Open `http://localhost:3000`.
 Copy `.env.example` to `.env.local` and set:
 
 - `RESEND_API_KEY`: a Resend API key.
-- `CONTACT_EMAIL`: the verified inbox that receives website enquiries.
+- `CONTACT_EMAIL` (optional): overrides the recipient configured in `src/config/site.ts`.
 - `FROM_EMAIL`: a sender on a domain verified in Resend.
 
 The contact endpoint does not return success unless Resend accepts the email.

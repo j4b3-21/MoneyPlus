@@ -68,7 +68,7 @@ export function ContactForm() {
       )}
       {status === "error" && (
         <p className="form-message error" role="alert">
-          We couldn&apos;t submit your enquiry right now. Please try again or contact us directly.
+          We could not submit your enquiry right now. Please try again or contact us directly.
         </p>
       )}
 

@@ -36,7 +36,19 @@ export default function ContactPage() {
               </div>
               <div>
                 <dt>Phone</dt>
-                <dd>{siteConfig.phone || "To be published after verification"}</dd>
+                <dd>
+                  {siteConfig.phone ? (
+                    <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}>{siteConfig.phone}</a>
+                  ) : "To be published after verification"}
+                </dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd>
+                  {siteConfig.whatsapp ? (
+                    <a href={`https://wa.me/${siteConfig.whatsapp}`}>Message us on WhatsApp</a>
+                  ) : "To be published after verification"}
+                </dd>
               </div>
               <div>
                 <dt>Email</dt>

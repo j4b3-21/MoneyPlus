@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/validation";
+import { siteConfig } from "@/config/site";
 
 const windowMs = 15 * 60 * 1000;
 const maxRequests = 5;
@@ -44,7 +45,7 @@ export async function POST(request: NextRequest) {
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const contactEmail = process.env.CONTACT_EMAIL;
+    const contactEmail = process.env.CONTACT_EMAIL || siteConfig.email;
     const fromEmail = process.env.FROM_EMAIL;
 
     if (!apiKey || !contactEmail || !fromEmail) {
