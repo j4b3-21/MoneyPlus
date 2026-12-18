@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Money Plus Associates Website
 
-## Getting Started
-
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and set:
 
-## Learn More
+- `RESEND_API_KEY`: a Resend API key.
+- `CONTACT_EMAIL`: the verified inbox that receives website enquiries.
+- `FROM_EMAIL`: a sender on a domain verified in Resend.
 
-To learn more about Next.js, take a look at the following resources:
+The contact endpoint does not return success unless Resend accepts the email.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+## Before launch
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Replace placeholders in `src/config/site.ts` with verified:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- purchased production domain
+- phone number
+- email address
+- business hours
+
+Confirm the exact office address and lending/intermediary representations with the proprietor before publishing.
+
+For Resend production delivery, verify the sending domain and configure SPF, DKIM and DMARC records in your DNS provider.
+
+## Photography
+
+The local demonstration photography is sourced from Unsplash: https://unsplash.com
+
+Replace stock images with owner-approved office photography before final launch where available.
